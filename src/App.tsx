@@ -793,59 +793,59 @@ export default function App() {
 
       {/* Testimonials */}
       <section className="py-24 bg-[#042431]/40 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16 space-y-4">
-          <h2 className="text-3xl md:text-4xl font-black text-white">قالوا عن الماس</h2>
-          <p className="text-[#ad9360] font-bold text-lg">آراء طلابنا وأولياء الأمور تجعلنا نفخر بما نقدمه.</p>
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="text-center mb-16 space-y-4">
+            <h2 className="text-3xl md:text-4xl font-black text-white">قالوا عن الماس</h2>
+            <p className="text-[#ad9360] font-bold text-lg">آراء طلابنا وأولياء الأمور تجعلنا نفخر بما نقدمه.</p>
+          </div>
+
+          <div className="relative group px-0 md:px-12">
+            <Swiper
+              modules={[Navigation, Pagination, Autoplay]}
+              spaceBetween={20}
+              slidesPerView={1}
+              loop={true} // التكرار اللانهائي
+              autoplay={{ delay: 4000, disableOnInteraction: false }}
+              pagination={{
+                clickable: true,
+                el: '.custom-pagination', // مكان النقاط المخصص
+              }}
+              navigation={{
+                nextEl: '.swiper-button-next-custom',
+                prevEl: '.swiper-button-prev-custom',
+              }}
+              breakpoints={{
+                640: { slidesPerView: 2 },
+                1024: { slidesPerView: 3 }, // عرض 3 صور في الشاشات الكبيرة
+              }}
+              className="rounded-[2.5rem]"
+            >
+              {testimonialImages.map((img, i) => (
+                <SwiperSlide key={i} className="pb-12">
+                  <div className="px-2">
+                    <img
+                      src={img}
+                      alt={`Testimonial ${i + 1}`}
+                      className="w-full aspect-9/16 object-contain rounded-4xl shadow-2xl border-2 border-[#ad9360]/20 bg-[#021026] hover:border-[#ad9360]/60 transition-colors"
+                    />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+
+            <button className="swiper-button-prev-custom absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#ad9360] text-[#021026] rounded-full flex items-center justify-center transition-all z-20 shadow-xl hover:scale-110 active:scale-95 cursor-pointer">
+              <ArrowRight className="rotate-180" size={24} />
+            </button>
+
+            <button className="swiper-button-next-custom absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#ad9360] text-[#021026] rounded-full flex items-center justify-center transition-all z-20 shadow-xl hover:scale-110 active:scale-95 cursor-pointer">
+              <ArrowRight size={24} />
+            </button>
+
+            <div className="custom-pagination flex justify-center gap-3 mt-8"></div>
+          </div>
         </div>
 
-        <div className="relative group px-0 md:px-12">
-          <Swiper
-            modules={[Navigation, Pagination, Autoplay]}
-            spaceBetween={20}
-            slidesPerView={1}
-            loop={true} // التكرار اللانهائي
-            autoplay={{ delay: 4000, disableOnInteraction: false }}
-            pagination={{
-              clickable: true,
-              el: '.custom-pagination', // مكان النقاط المخصص
-            }}
-            navigation={{
-              nextEl: '.swiper-button-next-custom',
-              prevEl: '.swiper-button-prev-custom',
-            }}
-            breakpoints={{
-              640: { slidesPerView: 2 },
-              1024: { slidesPerView: 3 }, // عرض 3 صور في الشاشات الكبيرة
-            }}
-            className="rounded-[2.5rem]"
-          >
-            {testimonialImages.map((img, i) => (
-              <SwiperSlide key={i} className="pb-12">
-                <div className="px-2">
-                  <img
-                    src={img}
-                    alt={`Testimonial ${i + 1}`}
-                    className="w-full aspect-9/16 object-contain rounded-4xl shadow-2xl border-2 border-[#ad9360]/20 bg-[#021026] hover:border-[#ad9360]/60 transition-colors"
-                  />
-                </div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-
-          <button className="swiper-button-prev-custom absolute left-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#ad9360] text-[#021026] rounded-full flex items-center justify-center transition-all z-20 shadow-xl hover:scale-110 active:scale-95 cursor-pointer">
-            <ArrowRight className="rotate-180" size={24} />
-          </button>
-          
-          <button className="swiper-button-next-custom absolute right-0 top-1/2 -translate-y-1/2 w-12 h-12 bg-[#ad9360] text-[#021026] rounded-full flex items-center justify-center transition-all z-20 shadow-xl hover:scale-110 active:scale-95 cursor-pointer">
-            <ArrowRight size={24} />
-          </button>
-
-          <div className="custom-pagination flex justify-center gap-3 mt-8"></div>
-        </div>
-      </div>
-
-      <style>{`
+        <style>{`
         .custom-pagination .swiper-pagination-bullet {
           width: 8px;
           height: 8px;
@@ -859,7 +859,7 @@ export default function App() {
           width: 32px !important;
         }
       `}</style>
-    </section>
+      </section>
 
       {/* Contact Section */}
       <section className="py-24 overflow-hidden relative" id="contact">
@@ -927,7 +927,9 @@ export default function App() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20 text-right">
             <div className="space-y-6">
               <div className="flex items-center gap-3 justify-start">
-                <div className="w-10 h-10 bg-[#ad9360] rounded-xl flex items-center justify-center text-[#021026] text-xl shadow-lg"></div>
+                <div className="w-10 h-10 bg-white rounded-xl flex items-center justify-center text-[#021026] text-xl shadow-lg">
+                  <img src="/logo.png" alt="Footer Logo" />
+                </div>
                 <span className="text-2xl font-black text-white">مؤسسة الماس</span>
               </div>
               <p className="text-[#a2aab5] leading-relaxed font-medium">
