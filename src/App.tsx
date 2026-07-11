@@ -1,3 +1,8 @@
+declare global {
+  interface Window {
+    dataLayer: any[];
+  }
+}
 import React, { useState, useEffect, useRef, ReactNode } from 'react';
 import { motion, AnimatePresence, useInView } from 'motion/react';
 import {
@@ -80,6 +85,11 @@ const StatCounter = ({ value, label, suffix = "" }: { value: number; label: stri
 };
 
 export default function App() {
+  const trackWhatsAppClick = () => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'Click to Chat' });
+  };
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -227,7 +237,9 @@ export default function App() {
 
       {/* Fixed WhatsApp Button */}
       <a
-        href="https://wa.me/966565814697"
+        id="whatsapp-floating-btn"
+        onClick={trackWhatsAppClick}
+        id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
         target="_blank"
         rel="noreferrer"
         className="fixed bottom-6 right-6 z-200 bg-[#25D366] text-white p-4 rounded-full shadow-[0_10px_30px_rgba(37,211,102,0.4)] hover:scale-110 active:scale-95 transition-all animate-bounce"
@@ -260,12 +272,12 @@ export default function App() {
               </a>
             ))}
             <a
-              href="https://wa.me/966565814697"
+              id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
               target="_blank"
               rel="noreferrer"
               className="bg-[#ad9360] text-[#021026] px-6 py-2.5 rounded-full text-sm font-black shadow-lg hover:scale-105 active:scale-95 transition-all"
             >
-              احجز حصة مجانية
+              احجز حصتين مجانيتين
             </a>
           </div>
 
@@ -303,7 +315,7 @@ export default function App() {
                   </motion.a>
                 ))}
                 <a
-                  href="https://wa.me/966565814697"
+                  id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setIsMenuOpen(false)}
@@ -347,16 +359,16 @@ export default function App() {
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <a
-                href="https://wa.me/966565814697"
+                id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
                 target="_blank"
                 rel="noreferrer"
                 className="bg-white text-[#021026] px-10 py-4 rounded-2xl text-lg font-black shadow-[0_20px_40px_rgba(255,255,255,0.1)] hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2"
               >
-                احجز 3 حصص مجانية
+                احجز حصتين مجانيتين
                 <ArrowRight size={20} className="rotate-180" />
               </a>
               <a
-                href="https://wa.me/966565814697"
+                id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
                 target="_blank"
                 rel="noreferrer"
                 className="bg-[#1a2e62]/40 backdrop-blur-md border border-[#ad9360]/40 text-white px-10 py-4 rounded-2xl text-lg font-bold hover:bg-[#1a2e62]/60 transition-all flex items-center justify-center gap-2"
@@ -442,7 +454,7 @@ export default function App() {
               ))}
             </div>
             <a
-              href="https://wa.me/966565814697"
+              id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
               target="_blank"
               rel="noreferrer"
               className="bg-[#ad9360] text-[#021026] px-8 py-3 rounded-xl font-black shadow-xl hover:scale-105 active:scale-95 transition-all inline-flex items-center gap-2"
@@ -511,7 +523,7 @@ export default function App() {
             </div>
 
             <a
-              href="https://wa.me/966565814697"
+              id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-3 bg-[#ad9360] text-[#021026] px-10 py-4 rounded-2xl text-lg font-black shadow-2xl hover:scale-105 active:scale-95 transition-all"
@@ -561,7 +573,7 @@ export default function App() {
                   {service.description}
                 </p>
                 <a
-                  href="https://wa.me/966565814697"
+                  id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-2 bg-[#ad9360]/10 border border-[#ad9360]/30 text-[#ad9360] px-6 py-2.5 rounded-xl text-sm font-black hover:bg-[#ad9360] hover:text-[#021026] transition-all"
@@ -646,7 +658,7 @@ export default function App() {
                 </div>
                 <h3 className="text-2xl md:text-3xl font-black text-white italic max-w-xs mx-auto leading-tight">نحن نضمن لك <br /> رحلة تعليمية فريدة</h3>
                 <p className="text-xl md:text-2xl text-[#d5ccb1] leading-relaxed font-medium">
-                  "ثقتكم هي أغلى ما نملك، لذلك نمنحكم ضماناً ذهبياً يكفل لكم جودة التعليم وراحة البال... جرّب الآن 3 حصص مجانية وقرّر بنفسك."
+                  "ثقتكم هي أغلى ما نملك، لذلك نمنحكم ضماناً ذهبياً يكفل لكم جودة التعليم وراحة البال... جرّب الآن حصتين مجانيتين وقرّر بنفسك."
                 </p>
                 <div className="flex items-center gap-4 justify-center pt-8">
                   <div className="w-14 h-14 bg-[#ad9360] rounded-full flex items-center justify-center text-[#021026] text-2xl shadow-xl">
@@ -715,7 +727,7 @@ export default function App() {
                 </ul>
 
                 <a
-                  href={`https://wa.me/966565814697?text=أرغب في الاستفسار عن ${pkg.name}`}
+                  id="whatsapp-chat-link" onClick={trackWhatsAppClick} href={`https://wa.me/966565814697?text=أرغب في الاستفسار عن ${pkg.name}`}
                   target="_blank"
                   rel="noreferrer"
                   className="block w-full bg-[#ad9360]/10 border border-[#ad9360]/40 text-[#ad9360] py-4 rounded-2xl font-black text-center group-hover:bg-[#ad9360] group-hover:text-[#021026] transition-all text-lg shadow-lg"
@@ -737,7 +749,7 @@ export default function App() {
               <p className="text-xl text-[#ad9360] font-bold">لا تفوّت الفرصة… اشترك الآن واحصل على شهور إضافية مجاناً!</p>
             </div>
             <a
-              href="https://wa.me/966565814697"
+              id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
               target="_blank"
               rel="noreferrer"
               className="bg-[#ad9360] text-[#021026] px-10 py-4 rounded-2xl text-xl font-black text-center shadow-2xl hover:scale-105 active:scale-95 transition-all w-full lg:w-auto"
@@ -778,7 +790,7 @@ export default function App() {
                   </li>
                 </ul>
                 <a
-                  href="https://wa.me/966565814697"
+                  id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
                   target="_blank"
                   rel="noreferrer"
                   className={`w-full py-4 rounded-xl font-black text-center text-lg transition-all ${plan.light ? 'bg-[#021026] text-white shadow-[0_10px_30px_rgba(0,0,0,0.3)]' : 'bg-white text-[#021026] shadow-xl'}`}
@@ -878,7 +890,7 @@ export default function App() {
                 لا تؤجل بداية علاقتك مع القرآن… تواصل معنا مباشرة عبر واتساب لحجز حصتك المجانية وتحديد مستواك.
               </p>
               <a
-                href="https://wa.me/966565814697"
+                id="whatsapp-chat-link" onClick={trackWhatsAppClick} href="https://wa.me/966565814697"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex w-full md:w-auto bg-[#ad9360] text-[#021026] px-12 py-5 rounded-2xl font-black text-xl shadow-[0_20px_40px_rgba(173,147,96,0.3)] items-center justify-center gap-3 hover:scale-105 active:scale-95 transition-all"
